@@ -1,0 +1,7 @@
+,true_template,lines,drain_groups,kind,drain_template
+drain:1,[instance: <*>] VM Paused (Lifecycle Event) || [instance: <*>] VM Resumed (Lifecycle Event) || [instance: <*>] VM Started (Lifecycle Event),109,4,true templates merged by Drain,
+drain:8,[instance: <*>] Instance destroyed successfully. || [instance: <*>] Instance spawned successfully.,44,2,true templates merged by Drain,
+drain:9,[instance: <*>] Took <*>.<*> seconds to destroy the instance on the hypervisor. || [instance: <*>] Took <*>.<*> seconds to spawn the instance on the hypervisor.,43,2,true templates merged by Drain,
+drain:25,"[instance: <*>] Total memory: <*> MB, used: <*>.<*> MB || [instance: <*>] memory limit: <*>.<*> MB, free: <*>.<*> MB",42,2,true templates merged by Drain,
+drain:26,"[instance: <*>] Total disk: <*> GB, used: <*>.<*> GB || [instance: <*>] Total vcpu: <*> VCPU, used: <*>.<*> VCPU",42,2,true templates merged by Drain,
+drain:27,"[instance: <*>] disk limit not specified, defaulting to unlimited || [instance: <*>] vcpu limit not specified, defaulting to unlimited",42,2,true templates merged by Drain,

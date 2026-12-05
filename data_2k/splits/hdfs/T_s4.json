@@ -1,0 +1,62 @@
+{
+  "corpus": "hdfs",
+  "name": "T_s4",
+  "fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "events_fingerprint": "731161c7c87a816d",
+  "n_rows": 2000,
+  "created": "2026-12-04T05:45:36+00:00",
+  "protocol": "T",
+  "seed": 4,
+  "stratify": "level",
+  "max_heldout_share": 0.02,
+  "template_assignment": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    2
+  ],
+  "lines": {
+    "train": 1997,
+    "val": 2,
+    "test": 1
+  },
+  "m7_messages": {
+    "train": 14,
+    "val": 1,
+    "test": 1
+  },
+  "templates": {
+    "train": 14,
+    "val": 1,
+    "test": 1
+  },
+  "test_lines_seen_in_train": 0.0,
+  "novel_classes": {
+    "component": {
+      "test_classes": 1,
+      "novel_classes": [],
+      "novel_line_share": 0.0
+    },
+    "severity": {
+      "test_classes": 1,
+      "novel_classes": [],
+      "novel_line_share": 0.0
+    }
+  }
+}

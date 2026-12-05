@@ -1,0 +1,10 @@
+data/raw/
+data/processed/
+preds/
+__pycache__/
+.pytest_cache/
+loghub-master/
+loghub-master.zip
+preds_2k/
+_xfer/
+data/splits/

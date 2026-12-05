@@ -1,0 +1,27 @@
+{
+  "corpus": "hdfs",
+  "lines": 2000,
+  "dropped": 0,
+  "dropped_examples": [],
+  "unique_raw": 2000,
+  "unique_m5": 1999,
+  "unique_m7": 16,
+  "drain_templates": 16,
+  "template_groups": 16,
+  "top10_template_share": 0.9955,
+  "classes": {
+    "component": {
+      "dfs.FSNamesystem": 659,
+      "dfs.DataNode$PacketResponder": 603,
+      "dfs.DataNode$DataXceiver": 454,
+      "dfs.FSDataset": 263,
+      "dfs.DataBlockScanner": 20,
+      "dfs.DataNode": 1
+    },
+    "level": {
+      "INFO": 1920,
+      "WARN": 80
+    }
+  },
+  "seconds": 0.2
+}

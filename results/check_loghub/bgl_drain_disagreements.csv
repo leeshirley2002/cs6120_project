@@ -1,0 +1,9 @@
+,true_template,lines,drain_groups,kind,drain_template
+drain:15,program interrupt: illegal instruction......<*> || program interrupt: imprecise exception......<*> || program interrupt: privileged instruction...<*>,21,5,true templates merged by Drain,
+drain:89,"ciod: Error reading message prefix on CioStream socket to <*>:<*>, Connection reset by peer || ciod: Error reading message prefix on CioStream socket to <*>:<*>, Link has been severed",12,2,true templates merged by Drain,
+drain:17,data store interrupt caused by dcbf.........<*> || data store interrupt caused by icbi.........<*>,10,2,true templates merged by Drain,
+drain:50,<*> torus receiver x+ input pipe error(s) (dcr <*>) detected and corrected || <*> torus receiver y+ input pipe error(s) (dcr <*>) detected and corrected || <*> torus receiver z+ input pipe error(s) (dcr <*>) detected and corrected,4,3,true templates merged by Drain,
+drain:44,ciod: Error creating node map from file <*>: Bad file descriptor || ciod: Error creating node map from file <*>: Block device required || ciod: Error creating node map from file <*>: No child processes,3,3,true templates merged by Drain,
+drain:33,icache prefetch depth....................<*> || icache prefetch threshold................<*>,3,2,true templates merged by Drain,
+drain:83,"critical input interrupt (unit=<*> bit=<*>): warning for torus z+ wire, suppressing further interrupts of same type || critical input interrupt (unit=<*> bit=<*>): warning for tree C1 wire, suppressing further interrupts of same type",3,2,true templates merged by Drain,
+drain:77,critical input interrupt (unit=<*> bit=<*>): warning for torus y+ wire || critical input interrupt (unit=<*> bit=<*>): warning for torus z- wire,2,2,true templates merged by Drain,

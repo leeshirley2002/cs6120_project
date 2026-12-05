@@ -1,0 +1,47 @@
+{
+  "corpus": "bgl",
+  "name": "R_s4",
+  "fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "events_fingerprint": "bb73b7f693fa4ca5",
+  "n_rows": 2000,
+  "created": "2026-12-04T05:45:33+00:00",
+  "protocol": "R",
+  "seed": 4,
+  "lines": {
+    "train": 1409,
+    "val": 301,
+    "test": 290
+  },
+  "m7_messages": {
+    "train": 633,
+    "val": 169,
+    "test": 154
+  },
+  "templates": {
+    "train": 98,
+    "val": 48,
+    "test": 52
+  },
+  "test_lines_seen_in_train": 0.6206896551724138,
+  "novel_classes": {
+    "component": {
+      "test_classes": 4,
+      "novel_classes": [],
+      "novel_line_share": 0.0
+    },
+    "severity": {
+      "test_classes": 3,
+      "novel_classes": [],
+      "novel_line_share": 0.0
+    },
+    "alert": {
+      "test_classes": 6,
+      "novel_classes": [],
+      "novel_line_share": 0.0
+    }
+  }
+}

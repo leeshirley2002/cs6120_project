@@ -1,0 +1,83 @@
+{
+  "corpus": "openstack",
+  "name": "T_s1",
+  "fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "events_fingerprint": "126f454faaf51d50",
+  "n_rows": 2000,
+  "created": "2026-12-04T05:45:38+00:00",
+  "protocol": "T",
+  "seed": 1,
+  "stratify": "level",
+  "max_heldout_share": 0.02,
+  "template_assignment": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0
+  ],
+  "lines": {
+    "train": 1884,
+    "val": 64,
+    "test": 52
+  },
+  "m7_messages": {
+    "train": 46,
+    "val": 3,
+    "test": 3
+  },
+  "templates": {
+    "train": 29,
+    "val": 3,
+    "test": 3
+  },
+  "test_lines_seen_in_train": 0.0,
+  "novel_classes": {
+    "component": {
+      "test_classes": 3,
+      "novel_classes": [
+        "nova.api.openstack.wsgi"
+      ],
+      "novel_line_share": 0.40384615384615385
+    },
+    "severity": {
+      "test_classes": 1,
+      "novel_classes": [],
+      "novel_line_share": 0.0
+    }
+  }
+}

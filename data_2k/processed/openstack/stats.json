@@ -1,0 +1,31 @@
+{
+  "corpus": "openstack",
+  "lines": 2000,
+  "dropped": 0,
+  "dropped_examples": [],
+  "unique_raw": 1548,
+  "unique_m5": 1111,
+  "unique_m7": 52,
+  "drain_templates": 35,
+  "template_groups": 51,
+  "top10_template_share": 0.761,
+  "classes": {
+    "component": {
+      "nova.osapi_compute.wsgi.server": 809,
+      "nova.virt.libvirt.imagecache": 336,
+      "nova.compute.manager": 262,
+      "nova.metadata.wsgi.server": 208,
+      "nova.compute.claims": 168,
+      "nova.virt.libvirt.driver": 107,
+      "nova.compute.resource_tracker": 60,
+      "nova.api.openstack.compute.server_external_events": 22,
+      "nova.api.openstack.wsgi": 21,
+      "nova.scheduler.host_manager": 7
+    },
+    "level": {
+      "INFO": 1969,
+      "WARNING": 31
+    }
+  },
+  "seconds": 0.2
+}

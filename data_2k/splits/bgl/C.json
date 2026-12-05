@@ -1,0 +1,51 @@
+{
+  "corpus": "bgl",
+  "name": "C",
+  "fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "events_fingerprint": "bb73b7f693fa4ca5",
+  "n_rows": 2000,
+  "created": "2026-12-04T05:45:33+00:00",
+  "protocol": "C",
+  "lines": {
+    "train": 1400,
+    "val": 300,
+    "test": 300
+  },
+  "m7_messages": {
+    "train": 813,
+    "val": 37,
+    "test": 48
+  },
+  "templates": {
+    "train": 76,
+    "val": 25,
+    "test": 41
+  },
+  "test_lines_seen_in_train": 0.23666666666666666,
+  "novel_classes": {
+    "component": {
+      "test_classes": 4,
+      "novel_classes": [],
+      "novel_line_share": 0.0
+    },
+    "severity": {
+      "test_classes": 3,
+      "novel_classes": [],
+      "novel_line_share": 0.0
+    },
+    "alert": {
+      "test_classes": 8,
+      "novel_classes": [
+        "APPOUT",
+        "APPRES",
+        "APPTO",
+        "KERNREC"
+      ],
+      "novel_line_share": 0.03666666666666667
+    }
+  }
+}
