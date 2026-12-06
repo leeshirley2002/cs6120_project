@@ -31,13 +31,131 @@ $\gamma \in \{1, 2\}$. Every loss is a weighted mean over training messages, so 
 type-level weighting. LIBLINEAR's logistic regression and SVM cannot use focal loss, so for the sparse
 family we train a multinomial logistic regression on the same TF-IDF features in PyTorch (softmax
 regression, L2 penalty chosen on validation from $\{0, 10^{-5}, 10^{-4}\}$). For the pre-trained family we
-fine-tune BERT-base with each loss (AdamW, learning rate $2\cdot10^{-5}$, three epochs, best validation
-epoch kept). A closed-set model cannot predict a class that is absent from training, so we read the loss
+fine-tune BERT-base with each loss on the chronological split (AdamW, learning rate $2\cdot10^{-5}$,
+two epochs on CPU, best validation epoch kept). A closed-set model cannot predict a class that is absent from training, so we read the loss
 comparison on all test lines, on lines of known classes, and through the recall of the rare and shifted
 classes.
 
-%% ---------------------------------------------------------------- Results (filled from results/dense_summary.md)
-%RESULTS%
+%% ---------------------------------------------------------------- Results (numbers: results/dense_summary.md)
+\subsection{Dense models}
+\label{sec:res-dense}
+Table~\ref{tab:dense-main} compares the TextCNN variants with the linear baselines on BGL. On the
+chronological split the best dense model, TextCNN with fine-tuned FastText embeddings, is on par with the
+TF-IDF classifiers on component (90.7 vs.\ 91.8 macro-F1 for the word SVM) and severity (81.9 vs.\ 76.4
+and 81.1 for the word and character SVMs), but trails them on the alert type (52.3 vs.\ 59.5). Repeating
+the C runs with three training seeds gives $90.0\pm0.8$, $81.7\pm3.6$ and $57.1\pm4.1$, so differences of
+a few points on C are within seed noise. FastText is the better initialisation. Fine-tuned, it beats
+fine-tuned Word2Vec on component (90.7 vs.\ 84.5) and severity (81.9 vs.\ 79.2); frozen, it is ten
+points ahead on component (91.2 vs.\ 81.3). Fine-tuning helps Word2Vec in five of the six columns, and FastText mainly on
+the template-disjoint split (component $69.3\rightarrow84.5$, alert $17.6\rightarrow37.5$). Random
+initialisation is a strong baseline: with only 3.4k unique training messages on C and 6.7k on T, vectors
+learned from the training split add little, and the randomly initialised TextCNN has the best
+template-disjoint component score in the table (85.5). The dense models break down on the alert type
+under template-disjoint splits. Every TextCNN variant stays between 17.6 and 56.3, while both SVMs reach
+68.8. Standard deviations over the five folds of up to 27 points show that the outcome depends on which
+templates fall into the test fold.
 
-%% ---------------------------------------------------------------- Error analysis (filled from results/error_analysis.md)
-%ERRORS%
+All models are perfect on test lines whose message occurs in training, so the comparison is decided on
+unseen messages. There, fine-tuned FastText is the best severity model (62.2 on unseen messages and 52.9
+on unseen templates, vs.\ 55.3 and 45.0 for the word SVM) but the weakest alert model (30.0 vs.\ 39.8).
+
+\paragraph{Raw view.} Without masking, 31.8\% of the test tokens do not occur in the training split
+(3.4\% under M7). Table~\ref{tab:dense-raw} shows that the linear baselines lose at most 7 points on the raw
+view (the character SVM even gains 3.2 on alert), while the frozen TextCNNs lose up to 21 (component $91.2\rightarrow70.1$ with FastText,
+$81.3\rightarrow63.2$ with Word2Vec). FastText's composed vectors for unseen identifiers recover part of
+the loss on component ($+6.9$ over Word2Vec) and severity ($+4.9$), but not on alert ($-1.9$). Masking
+the variable fields is far more effective than subword composition. We ran only frozen embeddings on the
+raw view, whose vocabulary of about 0.5M tokens makes fine-tuning impractical on a CPU.
+
+\paragraph{Tickets.} TextCNN is clearly worse than the linear models on support tickets
+(Table~\ref{tab:dense-tickets}). The best variant reaches 64.6 vs.\ 70.9 on priority and 46.0 vs.\ 70.7 on
+queue, and frozen embeddings cost a further 6--10 points. Tickets are long, topical texts, and a bag of
+words already captures the routing cues.
+
+\paragraph{Sanity corpora and cost.} On HDFS and OpenStack under C, the TextCNN reaches 100 macro-F1 like
+the linear baselines. The exceptions are OpenStack severity (75.0; the single CRITICAL test line is
+labelled WARNING) and HDFS session anomaly detection (90.3 vs.\ 99.9). On one CPU thread the TextCNN needs
+about 0.4\,ms per line and 54\,MB of memory, against 0.009\,ms per line for the word SVM; the raw vocabulary raises
+its memory to 137--216\,MB.
+
+\subsection{Class-imbalance losses}
+\label{sec:res-losses}
+No loss is best across models and splits (Table~\ref{tab:dense-loss}). Full inverse-frequency weights
+hurt the TextCNN on all three BGL tasks under C (component $90.7\rightarrow80.3$, severity
+$81.9\rightarrow71.6$, alert $52.3\rightarrow30.5$). BGL has classes with one or two training messages,
+whose weights become very large, and the model then over-predicts them: its alert error rate rises from
+1.1\% to 25.6\% (\S\ref{sec:errors}). The word SVM also loses with class weights on severity
+($76.4\rightarrow67.9$ on C, $74.2\rightarrow70.5$ on T) and gains only on component under T ($+5.6$).
+Square-root weights are the safest choice. Across BGL and tickets they never cost more than 1.2 points,
+and they give the largest gains: $+3.8$ (C) and $+5.4$ (T) on severity and $+16.8$ on alert under T for
+the TextCNN, and $+7.3$ on component and $+11.4$ on alert under C for softmax regression. Focal loss helps
+the TextCNN on C (91.2, 84.0 and 59.4 with $\gamma=2$). On the known alert classes it lifts the TextCNN
+from 81.6 to 92.7, the level of the word SVM, but it is unstable under T ($\gamma=2$: component
+$67.3\pm22.0$). For softmax regression, focal loss improves component and severity on C
+($80.8\rightarrow88.5$ and $52.4\rightarrow70.3$) but leaves the alert predictions unchanged (identical
+scores on C and on every template-disjoint fold). It reshapes the training loss without changing which
+class wins on any alert test message.
+
+Table~\ref{tab:dense-recall} separates two kinds of rare class. Reweighting rescues a class that has
+training messages but is swamped by frequent ones. With any of the four alternative losses, the recall of
+softmax regression on SEVERE rises from 1.8\% to 98.6\%. It does not rescue a class whose test messages
+come from templates never seen in training: MONITOR and FAILURE stay at or below 20.4\% and 16.9\% recall
+under every loss. On tickets the losses move priority by at most one point. On queue, square-root weights
+help the TextCNN ($+8.5$) and softmax regression ($+0.9$), and focal loss hurts softmax regression
+($-2.1$ and $-2.8$).
+%BERT%
+
+%% ---------------------------------------------------------------- Error analysis (numbers: results/error_analysis.md)
+\subsection{Error analysis: unseen templates}
+\label{sec:errors}
+The BGL test period of the chronological split has 706,977 lines in 457 Drain templates. Of these
+templates, 270, which cover 60.9\% of the test lines, never occur in training, and 68.5\% of the test
+lines carry an M7 message unseen in training. We analyse the errors of the word and character SVMs and of
+four TextCNNs: Word2Vec, FastText, and FastText with class weights or with focal loss ($\gamma=2$), all
+fine-tuned.
+
+\paragraph{Errors sit in a few unseen templates.} For every model except the class-weighted TextCNN on
+alert, at least 89.5\% of the misclassified lines belong to templates absent from training, and the three
+worst templates account for 62--99\% of all errors (the class-weighted TextCNN spreads its errors more
+widely).
+
+\paragraph{The MONITOR and FAILURE shift.} Two link-card templates, \textit{Temperature Over Limit on
+link card} and \textit{Link PGOOD error latched on link card} (1,321 test lines), cause 57--94\% of the
+component errors of every model except the class-weighted TextCNN. These lines are labelled MONITOR
+(component) and FAILURE (severity). MONITOR has two training lines but 1,676 test lines in 21 messages,
+all in unseen templates. FAILURE has 30 training lines (8 messages) and 1,679 test lines, 1,660 of them in
+unseen templates. The models map these lines to the dominant class of similar hardware messages:
+MONITOR to KERNEL (58--96\% of its lines) and FAILURE to FATAL (79--80\%; ERROR for the character SVM).
+Recall stays at 16--17\% for most models and falls to 0.1\% (MONITOR) and 5.8\% (FAILURE) for Word2Vec.
+The imbalance losses mostly move the errors: class weights send MONITOR lines to DISCOVERY, and class
+weights and focal loss send FAILURE lines to INFO, while recall rises by at most four points. In the test period a nearly
+silent hardware component starts producing new message types, and no amount of reweighting supplies the
+missing evidence.
+
+\paragraph{Frequent templates dominate line-level severity.} The word SVM misclassifies 25.4\% of the
+severity test lines. Of its errors, 75.4\% come from a single unseen template, \textit{microseconds spent
+in the rbs signal handler} (135,092 lines, INFO predicted as FATAL), and 22.0\% from \textit{ciod: Received
+signal} (39,457 lines). The character SVM gets both right but fails on \textit{MACHINE CHECK} (14,482
+lines). The fine-tuned FastText TextCNN has the lowest error rate (0.9\%), spread over 58 templates; its
+largest error is \textit{L1 DCACHE summary averages} (3,149 lines, INFO$\rightarrow$FATAL). One unseen
+high-volume template is enough to separate line-level from type-level scores (76.4 vs.\ 89.2 for the word
+SVM).
+
+\paragraph{Alert errors are missed new alert types.} For the word SVM and the TextCNNs without class
+weights, three templates account for about 98\% of the alert errors:
+\textit{Error receiving packet on tree network} (KERNREC, 5,121 lines), \textit{ciod: Error reading
+message prefix on CioStream socket} (APPTO, 1,991 lines) and \textit{ciod: LOGIN failed} (APPOUT, 816
+lines). None of these alert types has a training line. The test period contains ten such types (8,030
+lines), and the closed-set models label 75--100\% of their lines as normal. The character SVM misses them
+too, but its largest error is a false alarm: 14,482 normal \textit{MACHINE CHECK} lines predicted as
+KERNMC. This explains the gap between the all-class and known-class alert scores (59.5 vs.\ 92.7 for the
+word SVM) and why no loss closes it. The dominant alert error is a silently dropped new alert, which calls
+for novelty detection rather than a different classifier or loss. Class weights instead produce false
+alarms. The class-weighted TextCNN raises the alert error rate from 1.1\% to 25.6\% over 206 templates,
+mostly by labelling frequent normal templates as rare alert types (\textit{ciod: Received signal}, 39,457
+lines, as MASNORM; \textit{instruction cache parity error corrected}, 34,834 lines, as KERNDTLB).
+
+Across models and losses, the errors that remain on BGL are not spread over the vocabulary. They sit in a
+handful of templates that are new in the test period, and most of them belong to classes that are rare or
+absent in training. Better representations and imbalance losses help on messages close to the training
+data; they do not address the shift itself.

@@ -17,6 +17,9 @@ python -m triage.textcnn --corpus bgl --splits "${SPLITS_BGL[@]}" --embs ft --mo
 python -m triage.softmax_tfidf --corpus bgl --splits "${SPLITS_BGL[@]}" --feats word \
     --losses ce "${LOSSES[@]}" --skip-done
 python -m triage.softmax_tfidf --corpus bgl --splits C --feats char --losses ce "${LOSSES[@]}" --skip-done
+# class-weighted word baselines on C (the shared results.csv has them only for T)
+grep -q '^[^,]*,[^,]*,bgl,alert,C,.*,word-svm+cw,' results/results_dense.csv 2>/dev/null || \
+    python -m triage.baselines --corpus bgl --splits C --views m7 --feats word --cw-only --results results/results_dense.csv
 
 # 3. Support tickets (random splits only): linear baselines, TextCNN, losses
 grep -q '^[^,]*,[^,]*,tickets,.*,word-svm,' results/results_dense.csv 2>/dev/null || \
@@ -29,7 +32,9 @@ python -m triage.softmax_tfidf --corpus tickets --splits R_s0 R_s1 R_s2 --feats 
     --losses ce "${LOSSES[@]}" --skip-done
 
 # 4. Raw view on BGL C: does FastText's subword composition help with unseen identifiers?
-python -m triage.textcnn --corpus bgl --splits C --views raw --embs w2v ft rand --modes finetune frozen \
+# (frozen only: the raw vocabulary has ~0.5M tokens, so fine-tuning the embedding table takes
+#  1-2 h per run on a CPU; the frozen runs isolate the Word2Vec <unk> vs FastText subword effect)
+python -m triage.textcnn --corpus bgl --splits C --views raw --embs w2v ft --modes frozen \
     --losses ce --skip-done
 
 # 5. Training-seed variance on BGL C (C has a single split)

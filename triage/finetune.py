@@ -146,6 +146,7 @@ def main(argv=None):
     ap.add_argument("--encoders", nargs="+", default=["bert"], choices=list(ENCODERS))
     ap.add_argument("--losses", nargs="+", default=["ce", "cw", "focal2"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0])
+    ap.add_argument("--epochs", type=int, default=None, help="default 3 (2 for tickets / sessions)")
     ap.add_argument("--results", default=RESULTS)
     ap.add_argument("--per-class", default=PER_CLASS)
     ap.add_argument("--preds-dir", type=Path, default=Path("preds"))
@@ -167,7 +168,7 @@ def main(argv=None):
                             if (a.corpus, task, split, view, f"{enc}-base", loss, seed) in done:
                                 continue
                             td = td or load_task(a.corpus, task, view, split)
-                            run_one(td, enc, loss, seed, a.results, a.per_class, a.preds_dir)
+                            run_one(td, enc, loss, seed, a.results, a.per_class, a.preds_dir, epochs=a.epochs)
 
 
 if __name__ == "__main__":

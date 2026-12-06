@@ -1,0 +1,181 @@
+task,model,rank,tmpl_id,template,seen_in_train,n_test_lines,wrong_lines,share_of_errors,gold,predicted_as
+component,word-svm,1,318,Temperature Over Limit on link card,False,972,972,0.6894,MONITOR,KERNEL
+component,word-svm,2,319,Link PGOOD error latched on link card,False,349,349,0.2475,MONITOR,KERNEL
+component,word-svm,3,427,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0057,MONITOR,DISCOVERY
+component,word-svm,4,424,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.net.SocketException: Broken pipe,False,8,8,0.0057,MONITOR,DISCOVERY
+component,word-svm,5,426,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0057,MONITOR,DISCOVERY
+component,word-svm,6,428,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0057,MONITOR,DISCOVERY
+component,word-svm,7,429,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0057,MONITOR,DISCOVERY
+component,word-svm,8,430,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,7,7,0.0050,MONITOR,DISCOVERY
+component,word-svm,9,431,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,7,7,0.0050,MONITOR,DISCOVERY
+component,word-svm,10,317,No power module U58 found found on link card,False,6,6,0.0043,MONITOR,DISCOVERY
+component,char-svm,1,318,Temperature Over Limit on link card,False,972,972,0.6855,MONITOR,KERNEL
+component,char-svm,2,319,Link PGOOD error latched on link card,False,349,349,0.2461,MONITOR,DISCOVERY
+component,char-svm,3,226,external input interrupt (unit=<HEX> bit=<HEX>): uncorrectable torus error,True,8,8,0.0056,APP,KERNEL
+component,char-svm,4,424,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.net.SocketException: Broken pipe,False,8,8,0.0056,MONITOR,DISCOVERY
+component,char-svm,5,429,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0056,MONITOR,DISCOVERY
+component,char-svm,6,428,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0056,MONITOR,DISCOVERY
+component,char-svm,7,427,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0056,MONITOR,DISCOVERY
+component,char-svm,8,426,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0056,MONITOR,DISCOVERY
+component,char-svm,9,430,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,7,7,0.0049,MONITOR,DISCOVERY
+component,char-svm,10,431,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,7,7,0.0049,MONITOR,DISCOVERY
+component,textcnn-w2v,1,318,Temperature Over Limit on link card,False,972,972,0.4206,MONITOR,KERNEL
+component,textcnn-w2v,2,319,Link PGOOD error latched on link card,False,349,349,0.1510,MONITOR,KERNEL
+component,textcnn-w2v,3,423,monitor caught java.lang.IllegalStateException: while executing <*> Operation caught java.net.SocketException: Broken pipe and is stopping,False,190,190,0.0822,MONITOR,KERNEL
+component,textcnn-w2v,4,228,DCR <HEX> : <HEX>,True,104,104,0.0450,APP,KERNEL
+component,textcnn-w2v,5,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0407,KERNEL,HARDWARE
+component,textcnn-w2v,6,436,Hardware monitor caught java.net.SocketException: Broken pipe and is stopping,False,77,77,0.0333,MONITOR,KERNEL
+component,textcnn-w2v,7,334,r00=<HEX> r01=<HEX> r02=<HEX> r03=<HEX>,False,69,69,0.0299,KERNEL,HARDWARE
+component,textcnn-w2v,8,335,r04=<HEX> r05=<HEX> r06=<HEX> r07=<HEX>,False,69,69,0.0299,KERNEL,HARDWARE
+component,textcnn-w2v,9,336,r08=<HEX> r09=<HEX> r10=<HEX> r11=<HEX>,False,69,69,0.0299,KERNEL,HARDWARE
+component,textcnn-w2v,10,340,r24=<HEX> r25=<HEX> r26=<HEX> r27=<HEX>,False,68,68,0.0294,KERNEL,HARDWARE
+component,textcnn-ft,1,318,Temperature Over Limit on link card,False,972,972,0.5388,MONITOR,KERNEL
+component,textcnn-ft,2,319,Link PGOOD error latched on link card,False,349,349,0.1935,MONITOR,KERNEL
+component,textcnn-ft,3,228,DCR <HEX> : <HEX>,True,104,104,0.0576,APP,KERNEL
+component,textcnn-ft,4,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0521,KERNEL,HARDWARE
+component,textcnn-ft,5,337,r12=<HEX> r13=<HEX> r14=<HEX> r15=<HEX>,False,68,68,0.0377,KERNEL,HARDWARE
+component,textcnn-ft,6,340,r24=<HEX> r25=<HEX> r26=<HEX> r27=<HEX>,False,68,68,0.0377,KERNEL,HARDWARE
+component,textcnn-ft,7,341,r28=<HEX> r29=<HEX> r30=<HEX> r31=<HEX>,False,68,68,0.0377,KERNEL,HARDWARE
+component,textcnn-ft,8,426,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0044,MONITOR,DISCOVERY
+component,textcnn-ft,9,427,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0044,MONITOR,DISCOVERY
+component,textcnn-ft,10,428,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0044,MONITOR,DISCOVERY
+component,textcnn-ft+cw,1,318,Temperature Over Limit on link card,False,972,972,0.2457,MONITOR,DISCOVERY
+component,textcnn-ft+cw,2,319,Link PGOOD error latched on link card,False,349,349,0.0882,MONITOR,KERNEL
+component,textcnn-ft+cw,3,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0238,KERNEL,HARDWARE
+component,textcnn-ft+cw,4,127,<HEX> <HEX>,True,87,87,0.0220,KERNEL,APP
+component,textcnn-ft+cw,5,334,r00=<HEX> r01=<HEX> r02=<HEX> r03=<HEX>,False,69,69,0.0174,KERNEL,DISCOVERY
+component,textcnn-ft+cw,6,335,r04=<HEX> r05=<HEX> r06=<HEX> r07=<HEX>,False,69,69,0.0174,KERNEL,DISCOVERY
+component,textcnn-ft+cw,7,336,r08=<HEX> r09=<HEX> r10=<HEX> r11=<HEX>,False,69,69,0.0174,KERNEL,HARDWARE
+component,textcnn-ft+cw,8,364,minus normalized number..................<NUM>,False,68,68,0.0172,KERNEL,CMCS
+component,textcnn-ft+cw,9,337,r12=<HEX> r13=<HEX> r14=<HEX> r15=<HEX>,False,68,68,0.0172,KERNEL,HARDWARE
+component,textcnn-ft+cw,10,361,fraction inexact.........................<NUM>,False,68,68,0.0172,KERNEL,CMCS
+component,textcnn-ft+focal2,1,318,Temperature Over Limit on link card,False,972,972,0.5827,MONITOR,KERNEL
+component,textcnn-ft+focal2,2,319,Link PGOOD error latched on link card,False,349,349,0.2092,MONITOR,KERNEL
+component,textcnn-ft+focal2,3,228,DCR <HEX> : <HEX>,True,104,104,0.0624,APP,KERNEL
+component,textcnn-ft+focal2,4,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0564,KERNEL,HARDWARE
+component,textcnn-ft+focal2,5,337,r12=<HEX> r13=<HEX> r14=<HEX> r15=<HEX>,False,68,68,0.0408,KERNEL,HARDWARE
+component,textcnn-ft+focal2,6,429,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0048,MONITOR,DISCOVERY
+component,textcnn-ft+focal2,7,428,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0048,MONITOR,DISCOVERY
+component,textcnn-ft+focal2,8,427,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0048,MONITOR,DISCOVERY
+component,textcnn-ft+focal2,9,426,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0048,MONITOR,DISCOVERY
+component,textcnn-ft+focal2,10,430,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,7,7,0.0042,MONITOR,DISCOVERY
+severity,word-svm,1,522,<NUM> microseconds spent in the rbs signal handler during <NUM> calls. <NUM> microseconds was the maximum time for a single instance of a correctable ddr.,False,135092,135092,0.7536,INFO,FATAL
+severity,word-svm,2,414,"ciod: Received signal <NUM>, code=<NUM>, errno=<NUM>, address=<HEX>",False,39457,39457,0.2201,INFO,FATAL
+severity,word-svm,3,316,L1 DCACHE summary averages: #ofDirtyLines: <NUM> out of <NUM> #ofDirtyDblWord: <NUM> out of <NUM>,False,3149,3149,0.0176,INFO,FATAL
+severity,word-svm,4,318,Temperature Over Limit on link card,False,972,972,0.0054,FAILURE,FATAL
+severity,word-svm,5,319,Link PGOOD error latched on link card,False,349,349,0.0019,FAILURE,FATAL
+severity,word-svm,6,308,data cache <*> parity error detected. attempting to correct,False,74,74,0.0004,INFO,FATAL
+severity,word-svm,7,344,msr=<HEX> dear=<HEX> esr=<HEX> fpscr=<HEX>,False,68,68,0.0004,FATAL,INFO
+severity,word-svm,8,436,Hardware monitor caught java.net.SocketException: Broken pipe and is stopping,False,77,16,0.0001,SEVERE,FAILURE
+severity,word-svm,9,426,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0000,FAILURE,WARNING
+severity,word-svm,10,429,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0000,FAILURE,WARNING
+severity,char-svm,1,438,MACHINE CHECK <*> <*> <*> <*> iar <HEX> lr <HEX>),False,14482,14482,0.7600,INFO,FATAL
+severity,char-svm,2,316,L1 DCACHE summary averages: #ofDirtyLines: <NUM> out of <NUM> #ofDirtyDblWord: <NUM> out of <NUM>,False,3149,3149,0.1653,INFO,FATAL
+severity,char-svm,3,318,Temperature Over Limit on link card,False,972,972,0.0510,FAILURE,ERROR
+severity,char-svm,4,319,Link PGOOD error latched on link card,False,349,349,0.0183,FAILURE,FATAL
+severity,char-svm,5,436,Hardware monitor caught java.net.SocketException: Broken pipe and is stopping,False,77,16,0.0008,SEVERE,FAILURE
+severity,char-svm,6,426,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0004,FAILURE,WARNING
+severity,char-svm,7,429,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0004,FAILURE,WARNING
+severity,char-svm,8,427,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0004,FAILURE,WARNING
+severity,char-svm,9,428,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0004,FAILURE,WARNING
+severity,char-svm,10,424,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.net.SocketException: Broken pipe,False,8,8,0.0004,FAILURE,WARNING
+severity,textcnn-w2v,1,414,"ciod: Received signal <NUM>, code=<NUM>, errno=<NUM>, address=<HEX>",False,39457,39457,0.8770,INFO,FATAL
+severity,textcnn-w2v,2,316,L1 DCACHE summary averages: #ofDirtyLines: <NUM> out of <NUM> #ofDirtyDblWord: <NUM> out of <NUM>,False,3149,3149,0.0700,INFO,FATAL
+severity,textcnn-w2v,3,318,Temperature Over Limit on link card,False,972,972,0.0216,FAILURE,FATAL
+severity,textcnn-w2v,4,319,Link PGOOD error latched on link card,False,349,349,0.0078,FAILURE,FATAL
+severity,textcnn-w2v,5,423,monitor caught java.lang.IllegalStateException: while executing <*> Operation caught java.net.SocketException: Broken pipe and is stopping,False,190,117,0.0026,FAILURE,INFO
+severity,textcnn-w2v,6,436,Hardware monitor caught java.net.SocketException: Broken pipe and is stopping,False,77,77,0.0017,FAILURE,INFO
+severity,textcnn-w2v,7,334,r00=<HEX> r01=<HEX> r02=<HEX> r03=<HEX>,False,69,69,0.0015,FATAL,WARNING
+severity,textcnn-w2v,8,336,r08=<HEX> r09=<HEX> r10=<HEX> r11=<HEX>,False,69,69,0.0015,FATAL,WARNING
+severity,textcnn-w2v,9,364,minus normalized number..................<NUM>,False,68,68,0.0015,FATAL,INFO
+severity,textcnn-w2v,10,369,plus normalized number...................<NUM>,False,68,68,0.0015,FATAL,INFO
+severity,textcnn-ft,1,316,L1 DCACHE summary averages: #ofDirtyLines: <NUM> out of <NUM> #ofDirtyDblWord: <NUM> out of <NUM>,False,3149,3149,0.4729,INFO,FATAL
+severity,textcnn-ft,2,318,Temperature Over Limit on link card,False,972,972,0.1460,FAILURE,FATAL
+severity,textcnn-ft,3,319,Link PGOOD error latched on link card,False,349,349,0.0524,FAILURE,FATAL
+severity,textcnn-ft,4,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0141,FATAL,WARNING
+severity,textcnn-ft,5,334,r00=<HEX> r01=<HEX> r02=<HEX> r03=<HEX>,False,69,69,0.0104,FATAL,WARNING
+severity,textcnn-ft,6,335,r04=<HEX> r05=<HEX> r06=<HEX> r07=<HEX>,False,69,69,0.0104,FATAL,WARNING
+severity,textcnn-ft,7,336,r08=<HEX> r09=<HEX> r10=<HEX> r11=<HEX>,False,69,69,0.0104,FATAL,WARNING
+severity,textcnn-ft,8,340,r24=<HEX> r25=<HEX> r26=<HEX> r27=<HEX>,False,68,68,0.0102,FATAL,WARNING
+severity,textcnn-ft,9,376,enable divide-by-zero exceptions.........<NUM>,False,68,68,0.0102,FATAL,INFO
+severity,textcnn-ft,10,346,Floating Point Status and Control Register: <HEX>,False,68,68,0.0102,FATAL,INFO
+severity,textcnn-ft+cw,1,414,"ciod: Received signal <NUM>, code=<NUM>, errno=<NUM>, address=<HEX>",False,39457,39457,0.8616,INFO,FATAL
+severity,textcnn-ft+cw,2,316,L1 DCACHE summary averages: #ofDirtyLines: <NUM> out of <NUM> #ofDirtyDblWord: <NUM> out of <NUM>,False,3149,3149,0.0688,INFO,FATAL
+severity,textcnn-ft+cw,3,132,Node card is not fully functional,True,1086,1086,0.0237,WARNING,SEVERE
+severity,textcnn-ft+cw,4,318,Temperature Over Limit on link card,False,972,972,0.0212,FAILURE,INFO
+severity,textcnn-ft+cw,5,319,Link PGOOD error latched on link card,False,349,349,0.0076,FAILURE,FATAL
+severity,textcnn-ft+cw,6,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0021,FATAL,WARNING
+severity,textcnn-ft+cw,7,308,data cache <*> parity error detected. attempting to correct,False,74,74,0.0016,INFO,FATAL
+severity,textcnn-ft+cw,8,336,r08=<HEX> r09=<HEX> r10=<HEX> r11=<HEX>,False,69,69,0.0015,FATAL,WARNING
+severity,textcnn-ft+cw,9,340,r24=<HEX> r25=<HEX> r26=<HEX> r27=<HEX>,False,68,68,0.0015,FATAL,WARNING
+severity,textcnn-ft+cw,10,344,msr=<HEX> dear=<HEX> esr=<HEX> fpscr=<HEX>,False,68,68,0.0015,FATAL,INFO
+severity,textcnn-ft+focal2,1,316,L1 DCACHE summary averages: #ofDirtyLines: <NUM> out of <NUM> #ofDirtyDblWord: <NUM> out of <NUM>,False,3149,3149,0.4350,INFO,FATAL
+severity,textcnn-ft+focal2,2,318,Temperature Over Limit on link card,False,972,972,0.1343,FAILURE,INFO
+severity,textcnn-ft+focal2,3,319,Link PGOOD error latched on link card,False,349,349,0.0482,FAILURE,FATAL
+severity,textcnn-ft+focal2,4,530,ddr: Suppressing further CE interrupts,False,302,302,0.0417,INFO,FATAL
+severity,textcnn-ft+focal2,5,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0130,FATAL,WARNING
+severity,textcnn-ft+focal2,6,239,Ido packet timeout,True,92,92,0.0127,ERROR,FATAL
+severity,textcnn-ft+focal2,7,436,Hardware monitor caught java.net.SocketException: Broken pipe and is stopping,False,77,77,0.0106,FAILURE,INFO
+severity,textcnn-ft+focal2,8,336,r08=<HEX> r09=<HEX> r10=<HEX> r11=<HEX>,False,69,69,0.0095,FATAL,WARNING
+severity,textcnn-ft+focal2,9,334,r00=<HEX> r01=<HEX> r02=<HEX> r03=<HEX>,False,69,69,0.0095,FATAL,WARNING
+severity,textcnn-ft+focal2,10,352,divide-by-zero exception.................<NUM>,False,68,68,0.0094,FATAL,INFO
+alert,word-svm,1,313,"Error receiving packet on tree network, <*> <*> <NUM> <*> <*> <*> <NUM> <*> <*> <*> <NUM>) PSR0=<HEX> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",False,5121,5121,0.6338,KERNREC,normal
+alert,word-svm,2,439,"ciod: Error reading message prefix on CioStream socket to <IP>, Connection timed out",False,1991,1991,0.2464,APPTO,APPSEV
+alert,word-svm,3,77,ciod: LOGIN <*> failed: <*> <*>,True,816,816,0.1010,APPOUT,normal
+alert,word-svm,4,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0116,KERNSERV,normal
+alert,word-svm,5,328,idoproxy communication failure: socket closed,False,41,41,0.0051,KERNSOCK,normal
+alert,word-svm,6,317,No power module U58 found found on link card,False,6,6,0.0007,MONPOW,normal
+alert,word-svm,7,297,power module status fault detected on node card. status registers are: <NUM>/<NUM>/<NUM>/<NUM>,False,3,3,0.0004,MONPOW,normal
+alert,word-svm,8,312,L3 major internal error,False,2,2,0.0002,MMCS,normal
+alert,word-svm,9,516,MidplaneSwitchController::clearPort() bll_clear_port failed: R63-M0-L0-U19-A,False,2,2,0.0002,LINKBLL,normal
+alert,word-svm,10,35,floating point <*> <*>,True,94,1,0.0001,KERNFLOAT,normal
+alert,char-svm,1,438,MACHINE CHECK <*> <*> <*> <*> iar <HEX> lr <HEX>),False,14482,14482,0.6419,normal,KERNMC
+alert,char-svm,2,313,"Error receiving packet on tree network, <*> <*> <NUM> <*> <*> <*> <NUM> <*> <*> <*> <NUM>) PSR0=<HEX> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",False,5121,5121,0.2270,KERNREC,normal
+alert,char-svm,3,439,"ciod: Error reading message prefix on CioStream socket to <IP>, Connection timed out",False,1991,1991,0.0882,APPTO,APPRES
+alert,char-svm,4,77,ciod: LOGIN <*> failed: <*> <*>,True,816,816,0.0362,APPOUT,normal
+alert,char-svm,5,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0042,KERNSERV,normal
+alert,char-svm,6,328,idoproxy communication failure: socket closed,False,41,41,0.0018,KERNSOCK,normal
+alert,char-svm,7,317,No power module U58 found found on link card,False,6,6,0.0003,MONPOW,normal
+alert,char-svm,8,297,power module status fault detected on node card. status registers are: <NUM>/<NUM>/<NUM>/<NUM>,False,3,3,0.0001,MONPOW,normal
+alert,char-svm,9,312,L3 major internal error,False,2,2,0.0001,MMCS,normal
+alert,char-svm,10,516,MidplaneSwitchController::clearPort() bll_clear_port failed: R63-M0-L0-U19-A,False,2,2,0.0001,LINKBLL,LINKDISC
+alert,textcnn-w2v,1,313,"Error receiving packet on tree network, <*> <*> <NUM> <*> <*> <*> <NUM> <*> <*> <*> <NUM>) PSR0=<HEX> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",False,5121,5121,0.6313,KERNREC,normal
+alert,textcnn-w2v,2,439,"ciod: Error reading message prefix on CioStream socket to <IP>, Connection timed out",False,1991,1991,0.2454,APPTO,APPRES
+alert,textcnn-w2v,3,77,ciod: LOGIN <*> failed: <*> <*>,True,816,816,0.1006,APPOUT,normal
+alert,textcnn-w2v,4,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0116,KERNSERV,normal
+alert,textcnn-w2v,5,328,idoproxy communication failure: socket closed,False,41,41,0.0051,KERNSOCK,normal
+alert,textcnn-w2v,6,166,ciod: Error creating node map from file <*> <*> <*> <*>,True,40,32,0.0039,APPCHILD,normal
+alert,textcnn-w2v,7,317,No power module U58 found found on link card,False,6,6,0.0007,MONPOW,normal
+alert,textcnn-w2v,8,297,power module status fault detected on node card. status registers are: <NUM>/<NUM>/<NUM>/<NUM>,False,3,3,0.0004,MONPOW,normal
+alert,textcnn-w2v,9,312,L3 major internal error,False,2,2,0.0002,MMCS,normal
+alert,textcnn-w2v,10,516,MidplaneSwitchController::clearPort() bll_clear_port failed: R63-M0-L0-U19-A,False,2,2,0.0002,LINKBLL,LINKIAP
+alert,textcnn-ft,1,313,"Error receiving packet on tree network, <*> <*> <NUM> <*> <*> <*> <NUM> <*> <*> <*> <NUM>) PSR0=<HEX> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",False,5121,5121,0.6311,KERNREC,normal
+alert,textcnn-ft,2,439,"ciod: Error reading message prefix on CioStream socket to <IP>, Connection timed out",False,1991,1991,0.2454,APPTO,normal
+alert,textcnn-ft,3,77,ciod: LOGIN <*> failed: <*> <*>,True,816,816,0.1006,APPOUT,normal
+alert,textcnn-ft,4,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0116,KERNSERV,normal
+alert,textcnn-ft,5,328,idoproxy communication failure: socket closed,False,41,41,0.0051,KERNSOCK,normal
+alert,textcnn-ft,6,166,ciod: Error creating node map from file <*> <*> <*> <*>,True,40,32,0.0039,APPCHILD,normal
+alert,textcnn-ft,7,317,No power module U58 found found on link card,False,6,6,0.0007,MONPOW,normal
+alert,textcnn-ft,8,297,power module status fault detected on node card. status registers are: <NUM>/<NUM>/<NUM>/<NUM>,False,3,3,0.0004,MONPOW,normal
+alert,textcnn-ft,9,312,L3 major internal error,False,2,2,0.0002,MMCS,normal
+alert,textcnn-ft,10,461,idoproxy communication failure: BGLERR_IDO_PKT_TIMEOUT connection lost to node/link/service card,False,2,2,0.0002,KERNCON,normal
+alert,textcnn-ft+cw,1,414,"ciod: Received signal <NUM>, code=<NUM>, errno=<NUM>, address=<HEX>",False,39457,39457,0.2182,normal,MASNORM
+alert,textcnn-ft+cw,2,0,instruction cache parity error corrected,True,34834,34834,0.1926,normal,KERNDTLB
+alert,textcnn-ft+cw,3,280,"ciod: Error loading <*> invalid or missing program image, Permission denied",True,18176,18176,0.1005,normal,APPCHILD
+alert,textcnn-ft+cw,4,281,ciod: generated <NUM> core files for program <*>,True,16034,16034,0.0887,normal,APPALLOC
+alert,textcnn-ft+cw,5,438,MACHINE CHECK <*> <*> <*> <*> iar <HEX> lr <HEX>),False,14482,14482,0.0801,normal,KERNMC
+alert,textcnn-ft+cw,6,176,<NUM> floating point alignment exceptions,True,12308,12308,0.0681,normal,MONNULL
+alert,textcnn-ft+cw,7,70,ciod: pollControlDescriptors: Detected the debugger died.,True,5834,5834,0.0323,normal,LINKDISC
+alert,textcnn-ft+cw,8,9,"ciod: Error loading <*> invalid or missing program image, No such file or directory",True,5136,5136,0.0284,normal,APPCHILD
+alert,textcnn-ft+cw,9,313,"Error receiving packet on tree network, <*> <*> <NUM> <*> <*> <*> <NUM> <*> <*> <*> <NUM>) PSR0=<HEX> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",False,5121,5121,0.0283,KERNREC,normal
+alert,textcnn-ft+cw,10,15,ciod: LOGIN <*> failed: No such file or directory,True,4055,4055,0.0224,normal,APPREAD
+alert,textcnn-ft+focal2,1,313,"Error receiving packet on tree network, <*> <*> <NUM> <*> <*> <*> <NUM> <*> <*> <*> <NUM>) PSR0=<HEX> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",False,5121,5121,0.6338,KERNREC,normal
+alert,textcnn-ft+focal2,2,439,"ciod: Error reading message prefix on CioStream socket to <IP>, Connection timed out",False,1991,1991,0.2464,APPTO,normal
+alert,textcnn-ft+focal2,3,77,ciod: LOGIN <*> failed: <*> <*>,True,816,816,0.1010,APPOUT,normal
+alert,textcnn-ft+focal2,4,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0116,KERNSERV,normal
+alert,textcnn-ft+focal2,5,328,idoproxy communication failure: socket closed,False,41,41,0.0051,KERNSOCK,normal
+alert,textcnn-ft+focal2,6,317,No power module U58 found found on link card,False,6,6,0.0007,MONPOW,normal
+alert,textcnn-ft+focal2,7,297,power module status fault detected on node card. status registers are: <NUM>/<NUM>/<NUM>/<NUM>,False,3,3,0.0004,MONPOW,normal
+alert,textcnn-ft+focal2,8,312,L3 major internal error,False,2,2,0.0002,MMCS,normal
+alert,textcnn-ft+focal2,9,516,MidplaneSwitchController::clearPort() bll_clear_port failed: R63-M0-L0-U19-A,False,2,2,0.0002,LINKBLL,LINKPAP
+alert,textcnn-ft+focal2,10,35,floating point <*> <*>,True,94,1,0.0001,KERNFLOAT,normal

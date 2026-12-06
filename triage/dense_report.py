@@ -20,6 +20,7 @@ BASE = "results/results.csv"
 TASKS_BGL = ["component", "severity", "alert"]
 TEXTCNN = ["textcnn-rand", "textcnn-w2v-frozen", "textcnn-w2v", "textcnn-ft-frozen", "textcnn-ft"]
 LOSSES = ["ce", "cw", "cwsqrt", "focal1", "focal2"]
+BERT_LOSSES = ["ce", "cw", "focal2"]  # scripts/run_xinwei_transformers.sh (CPU budget)
 NICE = {"textcnn-rand": "TextCNN, random init", "textcnn-w2v-frozen": "TextCNN, Word2Vec frozen",
         "textcnn-w2v": "TextCNN, Word2Vec fine-tuned", "textcnn-ft-frozen": "TextCNN, FastText frozen",
         "textcnn-ft": "TextCNN, FastText fine-tuned", "word-svm": "Word SVM (baseline)",
@@ -109,7 +110,7 @@ def per_class_recall(path="results/per_class_dense.csv"):
     pc = pc[(pc.corpus == "bgl") & (pc.split == "C") & (pc.view == "m7") & (pc.train_seed == 0)]
     want = [("component", "MONITOR"), ("severity", "FAILURE"), ("severity", "SEVERE"), ("component", "HARDWARE")]
     rows = {}
-    for model, loss in [(m, l) for m in ("word-softmax", "textcnn-ft", "bert-base") for l in LOSSES]:
+    for model, loss in [(m, l) for m in ("word-softmax", "textcnn-ft", "bert-base") for l in (BERT_LOSSES if m == "bert-base" else LOSSES)]:
         s = pc[(pc.model == model) & (pc.loss == loss)]
         if s.empty:
             continue
@@ -167,7 +168,7 @@ def main(argv=None):
 
     # 4. losses
     lrows = [("word-svm", "ce"), ("word-svm", "cw")] + [("word-softmax", l) for l in LOSSES] + \
-            [("textcnn-ft", l) for l in LOSSES] + [("bert-base", l) for l in LOSSES]
+            [("textcnn-ft", l) for l in LOSSES] + [("bert-base", l) for l in BERT_LOSSES]
     t4 = grid(r, "bgl", TASKS_BGL, lrows, CT)
     md += ["## 4. BGL: class-imbalance losses", "", to_md(t4), ""]
     tex.append(to_tex(t4, "Class-imbalance losses on BGL (line-level macro-F1, \\%, M7). Class weights are inverse "

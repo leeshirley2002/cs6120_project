@@ -88,7 +88,11 @@ def predict_probs(model, loader) -> np.ndarray:
 
 
 def train(td: TaskData, emb: np.ndarray, encode, freeze: bool, loss: str, seed: int = 0,
-          max_epochs: int = 30, patience: int = 4, batch_size: int = 64, lr: float = 1e-3, log=print):
+          max_epochs: int = 30, patience: int = 4, batch_size: int = 64, lr: float = 1e-3,
+          min_steps: int = 50, log=print):
+    """An "epoch" (one validation check) is at least `min_steps` optimizer steps: tiny training sets
+    (HDFS has 52 unique M7 messages, OpenStack 293) are passed over several times, otherwise early
+    stopping would fire after a handful of updates. BGL and tickets have >= 53 batches, unaffected."""
     torch, _, _ = _torch()
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -96,11 +100,12 @@ def train(td: TaskData, emb: np.ndarray, encode, freeze: bool, loss: str, seed: 
     loss_fn = make_loss(LossSpec.parse(loss), td.train["y"], td.train["weight"], len(td.classes))
     opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=lr)
     tr_dl, va_dl, te_dl = make_torch_loaders(td, encode, batch_size=batch_size, shuffle_seed=seed)
+    passes = max(1, -(-min_steps // max(len(tr_dl), 1)))
     classes = np.asarray(td.classes)
     best, best_state, bad, epoch = -1.0, None, 0, 0
     for epoch in range(1, max_epochs + 1):
         model.train()
-        for b in tr_dl:
+        for b in (b for _ in range(passes) for b in tr_dl):
             opt.zero_grad()
             l = loss_fn(model(b["input_ids"]), b["labels"], b["weights"])
             l.backward()
