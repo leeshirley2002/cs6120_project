@@ -207,8 +207,9 @@ Two findings the model tracks should know:
 * [x] Full logs from Zenodo processed; `stats.json` checked against Table 1 (above)
 * [x] Splits built for bgl, hdfs, openstack, hdfs_sessions (R_s0-4, C, T_s0-4). **Frozen from now on**
 * [x] Baseline rows in `results/results.csv`: BGL C (m7, raw, cw) and T_s0-4 (m7, cw); OpenStack, HDFS, HDFS sessions C (m7)
-* [ ] Tickets: put the export in `data/raw/tickets/`, then `python -m triage.tickets` and
-  `python -m triage.splits --corpus tickets --protocols R --seeds 0 1 2 3 42`
+* [x] Tickets: 16,338 English tickets (0 dropped) in `data/processed/tickets`, random splits
+  R_s0-3 and R_s42 (no timestamps, so no C; every ticket is unique, so no T); TF-IDF baselines
+  in `results/results.csv` (shared as `_xfer/tickets_build.tgz`)
 * [ ] Share `data/processed` + `data/splits` with Xinwei and Xiao: `_xfer/data_build.tgz` (403 MB) holds
   both; checksums in `_xfer/build.md5` (`md5sum -c`) after `tar xzf`
 * [ ] Decide on an extra Loghub system if BGL's ~700 templates make T too noisy (Thunderbird has expert alert tags like BGL, but is 29.6 GiB / 211M lines, so it would need a time window)

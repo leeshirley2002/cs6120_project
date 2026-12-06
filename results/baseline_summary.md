@@ -72,6 +72,21 @@ char-svm+cw   0.643        0.313
  char-lr+cw   0.643        0.299
 ```
 
+## Tickets (English, 16,338), random splits R_s0-3, R_s42, M7: macro-F1 mean ± sd
+
+```
+task           priority       queue
+model                              
+char-lr      58.5 ± 0.5  56.8 ± 0.9
+char-lr+cw   58.3 ± 0.8  54.5 ± 0.9
+char-svm     58.8 ± 1.0  56.7 ± 1.3
+char-svm+cw  58.5 ± 1.0  54.2 ± 0.8
+word-lr      69.9 ± 0.5  68.3 ± 1.6
+word-lr+cw   69.9 ± 1.0  69.6 ± 0.8
+word-svm     70.4 ± 0.8  70.5 ± 1.2
+word-svm+cw  70.4 ± 0.8  70.8 ± 1.3
+```
+
 ## Sanity-check corpora, C, M7, line level
 
 ```
