@@ -212,3 +212,35 @@ Two findings the model tracks should know:
 * [ ] Share `data/processed` + `data/splits` with Xinwei and Xiao: `_xfer/data_build.tgz` (403 MB) holds
   both; checksums in `_xfer/build.md5` (`md5sum -c`) after `tar xzf`
 * [ ] Decide on an extra Loghub system if BGL's ~700 templates make T too noisy (Thunderbird has expert alert tags like BGL, but is 29.6 GiB / 211M lines, so it would need a time window)
+
+## Xinwei's track: dense models and class imbalance
+
+| Module | What it does |
+|---|---|
+| `triage/losses.py` | CE, class weights (`cw`, same definition as the baselines' `+cw`; `cwsqrt`), focal loss (`focal1`, `focal2`) and combinations; type-level weighted, usable by any PyTorch model |
+| `triage/embeddings.py` | Word2Vec / FastText (gensim, skip-gram, 100-d) trained on the **training split only**; FastText composes vectors for unseen test tokens, Word2Vec maps them to `<unk>` |
+| `triage/textcnn.py` | TextCNN (widths 2-5, 100 filters each), embeddings random / Word2Vec / FastText, frozen or fine-tuned |
+| `triage/softmax_tfidf.py` | Softmax regression on the baselines' TF-IDF features, so focal loss can be compared on the sparse family too (LIBLINEAR cannot use it) |
+| `triage/finetune.py` | BERT / RoBERTa / CodeBERT under the same losses (the loss study only; placeholders registered as special tokens) |
+| `triage/error_analysis.py` | Unseen-template error analysis on BGL C: which templates fail, error concentration, MONITOR / FAILURE shift, novel alert types |
+| `triage/dense_report.py` | Summary tables: `results/dense_summary.md` and LaTeX tables in `paper/xinwei_tables.tex` |
+| `scripts/run_xinwei.sh`, `scripts/run_xinwei_transformers.sh` | Every run behind the results (CPU; resumable with `--skip-done`) |
+| `tests/test_dense.py` | Losses, OOV handling, TextCNN / softmax / transformer end to end, error analysis on the synthetic corpus |
+
+Results are kept apart from the shared file to avoid merge conflicts: `results/results_dense.csv`
+(same columns as `results/results.csv`) and per-class P/R/F1 in `results/per_class_dense.csv`.
+Model names: `textcnn-{rand,w2v,ft}[-frozen]`, `{word,char}-softmax`, `bert-base` (notes contain
+`loss-study`); the `loss` column holds the loss. `train_seed=` in `notes` separates repeated runs.
+Write-up material: `results/dense_summary.md`, `results/error_analysis.md`, `paper/xinwei_sections.tex`.
+
+Decisions worth knowing:
+
+* Embeddings never see validation or test text. Pre-training on the whole log would leak the unseen C / T
+  templates into the vectors; general-domain vectors cover almost none of the log vocabulary.
+* Class weights come from the type-level training mass (as `+cw`), normalised to mean 1 so every
+  loss has the same scale. On BGL C a few classes have 1-2 training messages, so `cwsqrt` is
+  included as a milder variant.
+* Novel classes (C alert types with no training line) cannot be helped by any loss: read the loss
+  comparison on `known_class` and per-class recall as well as on `all`.
+* TextCNN latency is measured like the baselines' (20,000 test lines sampled by frequency,
+  batched, one CPU thread, best of three); `peak_mem_mb` = parameters + peak RSS growth during inference.

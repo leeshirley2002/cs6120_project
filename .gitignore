@@ -8,3 +8,5 @@ loghub-master.zip
 preds_2k/
 _xfer/
 data/splits/
+data/emb_cache/
+logs/
