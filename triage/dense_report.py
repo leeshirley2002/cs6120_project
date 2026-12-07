@@ -174,7 +174,7 @@ def main(argv=None):
     tex.append(to_tex(t4, "Class-imbalance losses on BGL (line-level macro-F1, \\%, M7). Class weights are inverse "
                           "class frequencies of the type-level training mass (as the linear ``+cw'' baselines); sqrt: "
                           "their square root; focal: \\citet{lin2017focal}. C: train seed 0; T: mean $\\pm$ sd over five "
-                          "seeds.", "tab:dense-loss", star=True))
+                          "seeds. BERT-base: C only, two epochs on CPU.", "tab:dense-loss", star=True))
     known = grid(r, "bgl", ["alert"], lrows, {"C": ("^C$", False)}, subset="known_class")
     md += ["BGL C alert type, known classes only (novel classes cannot be helped by any loss):", "", to_md(known), ""]
     pcr = per_class_recall()
@@ -184,8 +184,7 @@ def main(argv=None):
 
     # 5. tickets
     trow = [("word-svm", "ce"), ("char-svm", "ce"), ("word-lr", "ce"), ("word-svm", "cw")] + \
-           [(m, "ce") for m in TEXTCNN] + [("word-softmax", l) for l in LOSSES] + [("textcnn-ft", l) for l in LOSSES[1:]] + \
-           [("bert-base", l) for l in LOSSES]
+           [(m, "ce") for m in TEXTCNN] + [("word-softmax", l) for l in LOSSES] + [("textcnn-ft", l) for l in LOSSES[1:]]
     t5 = grid(r, "tickets", ["priority", "queue"], trow, {"R": ("^R_s", True)})
     md += ["## 5. Support tickets (random splits R_s0-2, mean ± sd)", "", to_md(t5), ""]
     tex.append(to_tex(t5, "Support tickets: test macro-F1 (\\%), mean $\\pm$ sd over three random splits.",

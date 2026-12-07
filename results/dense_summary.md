@@ -80,9 +80,9 @@ Test-token OOV rate w.r.t. the training split: m7: 3.4%, raw: 31.8%
 | TextCNN, FastText fine-tuned + sqrt class weights | 89.5 | 84.1 ± 10.8 | 85.7 | 76.3 ± 19.4 | 53.0 | 54.3 ± 15.9 |
 | TextCNN, FastText fine-tuned + focal γ=1 | 91.2 | 80.5 ± 11.2 | 80.6 | 73.5 ± 25.5 | 55.9 | 44.2 ± 22.0 |
 | TextCNN, FastText fine-tuned + focal γ=2 | 91.2 | 67.3 ± 22.0 | 84.0 | 70.6 ± 23.2 | 59.4 | 54.1 ± 18.9 |
-| BERT-base | 35.5 | – | – | – | – | – |
-| BERT-base + class weights | 32.5 | – | – | – | – | – |
-| BERT-base + focal γ=2 | – | – | – | – | – | – |
+| BERT-base | 35.5 | – | 35.9 | – | 6.2 | – |
+| BERT-base + class weights | 32.5 | – | 38.7 | – | 5.0 | – |
+| BERT-base + focal γ=2 | 41.4 | – | 31.6 | – | 6.2 | – |
 
 BGL C alert type, known classes only (novel classes cannot be helped by any loss):
 
@@ -100,9 +100,9 @@ BGL C alert type, known classes only (novel classes cannot be helped by any loss
 | TextCNN, FastText fine-tuned + sqrt class weights | 85.4 |
 | TextCNN, FastText fine-tuned + focal γ=1 | 87.2 |
 | TextCNN, FastText fine-tuned + focal γ=2 | 92.7 |
-| BERT-base | – |
-| BERT-base + class weights | – |
-| BERT-base + focal γ=2 | – |
+| BERT-base | 9.6 |
+| BERT-base + class weights | 7.9 |
+| BERT-base + focal γ=2 | 9.6 |
 
 Recall (%) of rare / shifted classes, BGL C:
 
@@ -118,8 +118,9 @@ Recall (%) of rare / shifted classes, BGL C:
 | TextCNN, FastText fine-tuned + sqrt class weights | 16.7 | 16.9 | 98.6 | 99.7 |
 | TextCNN, FastText fine-tuned + focal γ=1 | 16.7 | 1.2 | 98.6 | 99.7 |
 | TextCNN, FastText fine-tuned + focal γ=2 | 16.7 | 12.8 | 98.6 | 99.7 |
-| BERT-base + CE | 0.0 | – | – | 99.7 |
-| BERT-base + class weights | 0.0 | – | – | 99.7 |
+| BERT-base + CE | 0.0 | 0.0 | 1.8 | 99.7 |
+| BERT-base + class weights | 0.0 | 0.0 | 98.6 | 99.7 |
+| BERT-base + focal γ=2 | 0.0 | 0.0 | 1.8 | 99.7 |
 
 ## 5. Support tickets (random splits R_s0-2, mean ± sd)
 
@@ -143,11 +144,6 @@ Recall (%) of rare / shifted classes, BGL C:
 | TextCNN, FastText fine-tuned + sqrt class weights | 64.5 ± 1.4 | 54.5 ± 2.6 |
 | TextCNN, FastText fine-tuned + focal γ=1 | 64.7 ± 1.8 | 46.8 ± 2.8 |
 | TextCNN, FastText fine-tuned + focal γ=2 | 64.6 ± 0.6 | 47.8 ± 3.7 |
-| BERT-base | – | – |
-| BERT-base + class weights | – | – |
-| BERT-base + sqrt class weights | – | – |
-| BERT-base + focal γ=1 | – | – |
-| BERT-base + focal γ=2 | – | – |
 
 ## 6. Inference cost (BGL component, C, CPU)
 

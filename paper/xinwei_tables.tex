@@ -68,12 +68,12 @@ TextCNN, FastText fine-tuned + class weights & 80.3 & 76.5 $\pm$ 20.0 & 71.6 & 6
 TextCNN, FastText fine-tuned + sqrt class weights & 89.5 & 84.1 $\pm$ 10.8 & 85.7 & 76.3 $\pm$ 19.4 & 53.0 & 54.3 $\pm$ 15.9 \\
 TextCNN, FastText fine-tuned + focal $\gamma$=1 & 91.2 & 80.5 $\pm$ 11.2 & 80.6 & 73.5 $\pm$ 25.5 & 55.9 & 44.2 $\pm$ 22.0 \\
 TextCNN, FastText fine-tuned + focal $\gamma$=2 & 91.2 & 67.3 $\pm$ 22.0 & 84.0 & 70.6 $\pm$ 23.2 & 59.4 & 54.1 $\pm$ 18.9 \\
-BERT-base & 35.5 & -- & -- & -- & -- & -- \\
-BERT-base + class weights & 32.5 & -- & -- & -- & -- & -- \\
-BERT-base + focal $\gamma$=2 & -- & -- & -- & -- & -- & -- \\
+BERT-base & 35.5 & -- & 35.9 & -- & 6.2 & -- \\
+BERT-base + class weights & 32.5 & -- & 38.7 & -- & 5.0 & -- \\
+BERT-base + focal $\gamma$=2 & 41.4 & -- & 31.6 & -- & 6.2 & -- \\
 \bottomrule
 \end{tabular}}
-\caption{Class-imbalance losses on BGL (line-level macro-F1, \%, M7). Class weights are inverse class frequencies of the type-level training mass (as the linear ``+cw'' baselines); sqrt: their square root; focal: \citet{lin2017focal}. C: train seed 0; T: mean $\pm$ sd over five seeds.}
+\caption{Class-imbalance losses on BGL (line-level macro-F1, \%, M7). Class weights are inverse class frequencies of the type-level training mass (as the linear ``+cw'' baselines); sqrt: their square root; focal: \citet{lin2017focal}. C: train seed 0; T: mean $\pm$ sd over five seeds. BERT-base: C only, two epochs on CPU.}
 \label{tab:dense-loss}
 \end{table*}
 
@@ -95,8 +95,9 @@ TextCNN, FastText fine-tuned + class weights & 20.4 & 16.9 & 98.6 & 99.7 \\
 TextCNN, FastText fine-tuned + sqrt class weights & 16.7 & 16.9 & 98.6 & 99.7 \\
 TextCNN, FastText fine-tuned + focal $\gamma$=1 & 16.7 & 1.2 & 98.6 & 99.7 \\
 TextCNN, FastText fine-tuned + focal $\gamma$=2 & 16.7 & 12.8 & 98.6 & 99.7 \\
-BERT-base + CE & 0.0 & -- & -- & 99.7 \\
-BERT-base + class weights & 0.0 & -- & -- & 99.7 \\
+BERT-base + CE & 0.0 & 0.0 & 1.8 & 99.7 \\
+BERT-base + class weights & 0.0 & 0.0 & 98.6 & 99.7 \\
+BERT-base + focal $\gamma$=2 & 0.0 & 0.0 & 1.8 & 99.7 \\
 \bottomrule
 \end{tabular}}
 \caption{Recall (\%) of rare or shifted classes on BGL C (train seed 0).}
@@ -131,11 +132,6 @@ TextCNN, FastText fine-tuned + class weights & 65.4 $\pm$ 1.4 & 49.3 $\pm$ 3.2 \
 TextCNN, FastText fine-tuned + sqrt class weights & 64.5 $\pm$ 1.4 & 54.5 $\pm$ 2.6 \\
 TextCNN, FastText fine-tuned + focal $\gamma$=1 & 64.7 $\pm$ 1.8 & 46.8 $\pm$ 2.8 \\
 TextCNN, FastText fine-tuned + focal $\gamma$=2 & 64.6 $\pm$ 0.6 & 47.8 $\pm$ 3.7 \\
-BERT-base & -- & -- \\
-BERT-base + class weights & -- & -- \\
-BERT-base + sqrt class weights & -- & -- \\
-BERT-base + focal $\gamma$=1 & -- & -- \\
-BERT-base + focal $\gamma$=2 & -- & -- \\
 \bottomrule
 \end{tabular}}
 \caption{Support tickets: test macro-F1 (\%), mean $\pm$ sd over three random splits.}

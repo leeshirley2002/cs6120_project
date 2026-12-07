@@ -31,7 +31,7 @@ $\gamma \in \{1, 2\}$. Every loss is a weighted mean over training messages, so 
 type-level weighting. LIBLINEAR's logistic regression and SVM cannot use focal loss, so for the sparse
 family we train a multinomial logistic regression on the same TF-IDF features in PyTorch (softmax
 regression, L2 penalty chosen on validation from $\{0, 10^{-5}, 10^{-4}\}$). For the pre-trained family we
-fine-tune BERT-base with each loss on the chronological split (AdamW, learning rate $2\cdot10^{-5}$,
+fine-tune BERT-base with CE, class weights and focal loss ($\gamma=2$) on the chronological split (AdamW, learning rate $2\cdot10^{-5}$,
 two epochs on CPU, best validation epoch kept). A closed-set model cannot predict a class that is absent from training, so we read the loss
 comparison on all test lines, on lines of known classes, and through the recall of the rare and shifted
 classes.
@@ -103,7 +103,17 @@ come from templates never seen in training: MONITOR and FAILURE stay at or below
 under every loss. On tickets the losses move priority by at most one point. On queue, square-root weights
 help the TextCNN ($+8.5$) and softmax regression ($+0.9$), and focal loss hurts softmax regression
 ($-2.1$ and $-2.8$).
-%BERT%
+
+\paragraph{BERT-base.} On a CPU we could afford only two epochs of BERT-base fine-tuning per run, about
+210 optimizer updates on the 3.4k training messages of C. This is not enough. The validation score was
+still rising in the second epoch in seven of the nine runs, and the models mostly predict the frequent
+classes. With cross-entropy they reach 35.5, 35.9 and 6.2 macro-F1 on component, severity and alert
+(TextCNN: 90.7, 81.9 and 52.3) and 9.6 on the known alert classes, and their recall on MONITOR and
+FAILURE is zero. The losses still act as they do for the other families. Class weights lift the recall
+of SEVERE from 1.8\% to 98.6\% and give the best severity score (38.7), and focal loss gives the best
+component score (41.4); no loss helps on alert. Under this budget the runs show the direction of the loss
+effects, not the potential of pre-trained encoders. Inference is also costly: about 190\,ms per line on
+one CPU thread and 550\,MB, roughly 470 times the TextCNN's latency.
 
 %% ---------------------------------------------------------------- Error analysis (numbers: results/error_analysis.md)
 \subsection{Error analysis: unseen templates}
