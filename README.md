@@ -224,7 +224,7 @@ Two findings the model tracks should know:
 | `triage/finetune.py` | BERT / RoBERTa / CodeBERT under the same losses (the loss study only; placeholders registered as special tokens) |
 | `triage/error_analysis.py` | Unseen-template error analysis on BGL C: which templates fail, error concentration, MONITOR / FAILURE shift, novel alert types |
 | `triage/dense_report.py` | Summary tables: `results/dense_summary.md` and LaTeX tables in `paper/xinwei_tables.tex` |
-| `scripts/run_xinwei.sh`, `scripts/run_xinwei_transformers.sh` | Every run behind the results (CPU; resumable with `--skip-done`) |
+| `scripts/run_xinwei.sh`, `scripts/run_xinwei_transformers.sh` | Every run behind the results (`run_xinwei.sh`: CPU; the BERT script needs one idle GPU, about 1.5 h on a V100; resumable with `--skip-done`). Latency is always measured on CPU (BERT: one local CPU run) |
 | `tests/test_dense.py` | Losses, OOV handling, TextCNN / softmax / transformer end to end, error analysis on the synthetic corpus |
 
 Results are kept apart from the shared file to avoid merge conflicts: `results/results_dense.csv`

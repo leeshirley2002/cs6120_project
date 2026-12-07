@@ -59,6 +59,26 @@ component,textcnn-ft+focal2,7,428,While setting fan speed caught java.lang.Illeg
 component,textcnn-ft+focal2,8,427,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0048,MONITOR,DISCOVERY
 component,textcnn-ft+focal2,9,426,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0048,MONITOR,DISCOVERY
 component,textcnn-ft+focal2,10,430,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,7,7,0.0042,MONITOR,DISCOVERY
+component,bert-base,1,522,<NUM> microseconds spent in the rbs signal handler during <NUM> calls. <NUM> microseconds was the maximum time for a single instance of a correctable ddr.,False,135092,135092,0.9824,KERNEL,DISCOVERY
+component,bert-base,2,318,Temperature Over Limit on link card,False,972,972,0.0071,MONITOR,DISCOVERY
+component,bert-base,3,319,Link PGOOD error latched on link card,False,349,349,0.0025,MONITOR,KERNEL
+component,bert-base,4,423,monitor caught java.lang.IllegalStateException: while executing <*> Operation caught java.net.SocketException: Broken pipe and is stopping,False,190,190,0.0014,MONITOR,DISCOVERY
+component,bert-base,5,436,Hardware monitor caught java.net.SocketException: Broken pipe and is stopping,False,77,77,0.0006,MONITOR,LINKCARD
+component,bert-base,6,399,fpr17=<HEX> <HEX> <HEX> <HEX>,False,64,64,0.0005,KERNEL,APP
+component,bert-base,7,397,fpr15=<HEX> <HEX> <HEX> <HEX>,False,62,62,0.0005,KERNEL,APP
+component,bert-base,8,401,fpr19=<HEX> <HEX> <HEX> <HEX>,False,61,61,0.0004,KERNEL,APP
+component,bert-base,9,410,fpr28=<HEX> <HEX> <HEX> <HEX>,False,56,56,0.0004,KERNEL,APP
+component,bert-base,10,406,fpr24=<HEX> <HEX> <HEX> <HEX>,False,55,55,0.0004,KERNEL,APP
+component,bert-base+cw,1,318,Temperature Over Limit on link card,False,972,972,0.5651,MONITOR,DISCOVERY
+component,bert-base+cw,2,319,Link PGOOD error latched on link card,False,349,349,0.2029,MONITOR,DISCOVERY
+component,bert-base+cw,3,530,ddr: Suppressing further CE interrupts,False,302,302,0.1756,KERNEL,APP
+component,bert-base+cw,4,427,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0047,MONITOR,DISCOVERY
+component,bert-base+cw,5,424,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.net.SocketException: Broken pipe,False,8,8,0.0047,MONITOR,DISCOVERY
+component,bert-base+cw,6,429,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0047,MONITOR,DISCOVERY
+component,bert-base+cw,7,428,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0047,MONITOR,DISCOVERY
+component,bert-base+cw,8,426,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,8,8,0.0047,MONITOR,DISCOVERY
+component,bert-base+cw,9,430,While setting fan speed caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,7,7,0.0041,MONITOR,DISCOVERY
+component,bert-base+cw,10,431,While reading FanModule caught java.lang.IllegalStateException: while executing I2C Operation caught java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.lang.IllegalStateException: client not in a usable state because java.net.SocketException: Broken pipe,False,7,7,0.0041,MONITOR,DISCOVERY
 severity,word-svm,1,522,<NUM> microseconds spent in the rbs signal handler during <NUM> calls. <NUM> microseconds was the maximum time for a single instance of a correctable ddr.,False,135092,135092,0.7536,INFO,FATAL
 severity,word-svm,2,414,"ciod: Received signal <NUM>, code=<NUM>, errno=<NUM>, address=<HEX>",False,39457,39457,0.2201,INFO,FATAL
 severity,word-svm,3,316,L1 DCACHE summary averages: #ofDirtyLines: <NUM> out of <NUM> #ofDirtyDblWord: <NUM> out of <NUM>,False,3149,3149,0.0176,INFO,FATAL
@@ -119,6 +139,26 @@ severity,textcnn-ft+focal2,7,436,Hardware monitor caught java.net.SocketExceptio
 severity,textcnn-ft+focal2,8,336,r08=<HEX> r09=<HEX> r10=<HEX> r11=<HEX>,False,69,69,0.0095,FATAL,WARNING
 severity,textcnn-ft+focal2,9,334,r00=<HEX> r01=<HEX> r02=<HEX> r03=<HEX>,False,69,69,0.0095,FATAL,WARNING
 severity,textcnn-ft+focal2,10,352,divide-by-zero exception.................<NUM>,False,68,68,0.0094,FATAL,INFO
+severity,bert-base,1,316,L1 DCACHE summary averages: #ofDirtyLines: <NUM> out of <NUM> #ofDirtyDblWord: <NUM> out of <NUM>,False,3149,3149,0.5930,INFO,FATAL
+severity,bert-base,2,318,Temperature Over Limit on link card,False,972,972,0.1831,FAILURE,ERROR
+severity,bert-base,3,319,Link PGOOD error latched on link card,False,349,349,0.0657,FAILURE,FATAL
+severity,bert-base,4,530,ddr: Suppressing further CE interrupts,False,302,302,0.0569,INFO,FATAL
+severity,bert-base,5,423,monitor caught java.lang.IllegalStateException: while executing <*> Operation caught java.net.SocketException: Broken pipe and is stopping,False,190,190,0.0358,FAILURE,WARNING
+severity,bert-base,6,308,data cache <*> parity error detected. attempting to correct,False,74,74,0.0139,INFO,FATAL
+severity,bert-base,7,448,fpr7=<HEX> <NUM> <NUM> <NUM>,False,17,17,0.0032,FATAL,INFO
+severity,bert-base,8,445,fpr4=<HEX> <NUM> <NUM> <NUM>,False,16,16,0.0030,FATAL,INFO
+severity,bert-base,9,436,Hardware monitor caught java.net.SocketException: Broken pipe and is stopping,False,77,16,0.0030,SEVERE,FAILURE
+severity,bert-base,10,454,fpr13=<HEX> <NUM> <NUM> <NUM>,False,15,15,0.0028,FATAL,INFO
+severity,bert-base+cw,1,316,L1 DCACHE summary averages: #ofDirtyLines: <NUM> out of <NUM> #ofDirtyDblWord: <NUM> out of <NUM>,False,3149,3149,0.5785,INFO,FATAL
+severity,bert-base+cw,2,318,Temperature Over Limit on link card,False,972,972,0.1786,FAILURE,INFO
+severity,bert-base+cw,3,313,"Error receiving packet on tree network, <*> <*> <NUM> <*> <*> <*> <NUM> <*> <*> <*> <NUM>) PSR0=<HEX> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",False,5121,512,0.0941,FATAL,INFO
+severity,bert-base+cw,4,319,Link PGOOD error latched on link card,False,349,349,0.0641,FAILURE,FATAL
+severity,bert-base+cw,5,459,fpr31=<HEX> <HEX> <NUM> <NUM>,False,23,23,0.0042,FATAL,INFO
+severity,bert-base+cw,6,448,fpr7=<HEX> <NUM> <NUM> <NUM>,False,17,17,0.0031,FATAL,INFO
+severity,bert-base+cw,7,436,Hardware monitor caught java.net.SocketException: Broken pipe and is stopping,False,77,16,0.0029,SEVERE,FAILURE
+severity,bert-base+cw,8,445,fpr4=<HEX> <NUM> <NUM> <NUM>,False,16,16,0.0029,FATAL,INFO
+severity,bert-base+cw,9,454,fpr13=<HEX> <NUM> <NUM> <NUM>,False,15,15,0.0028,FATAL,INFO
+severity,bert-base+cw,10,493,fpr5=<HEX> <NUM> <NUM> <HEX>,False,14,14,0.0026,FATAL,INFO
 alert,word-svm,1,313,"Error receiving packet on tree network, <*> <*> <NUM> <*> <*> <*> <NUM> <*> <*> <*> <NUM>) PSR0=<HEX> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",False,5121,5121,0.6338,KERNREC,normal
 alert,word-svm,2,439,"ciod: Error reading message prefix on CioStream socket to <IP>, Connection timed out",False,1991,1991,0.2464,APPTO,APPSEV
 alert,word-svm,3,77,ciod: LOGIN <*> failed: <*> <*>,True,816,816,0.1010,APPOUT,normal
@@ -179,3 +219,23 @@ alert,textcnn-ft+focal2,7,297,power module status fault detected on node card. s
 alert,textcnn-ft+focal2,8,312,L3 major internal error,False,2,2,0.0002,MMCS,normal
 alert,textcnn-ft+focal2,9,516,MidplaneSwitchController::clearPort() bll_clear_port failed: R63-M0-L0-U19-A,False,2,2,0.0002,LINKBLL,LINKPAP
 alert,textcnn-ft+focal2,10,35,floating point <*> <*>,True,94,1,0.0001,KERNFLOAT,normal
+alert,bert-base,1,438,MACHINE CHECK <*> <*> <*> <*> iar <HEX> lr <HEX>),False,14482,14481,0.6341,normal,KERNMC
+alert,bert-base,2,313,"Error receiving packet on tree network, <*> <*> <NUM> <*> <*> <*> <NUM> <*> <*> <*> <NUM>) PSR0=<HEX> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",False,5121,5121,0.2243,KERNREC,normal
+alert,bert-base,3,439,"ciod: Error reading message prefix on CioStream socket to <IP>, Connection timed out",False,1991,1991,0.0872,APPTO,APPSEV
+alert,bert-base,4,77,ciod: LOGIN <*> failed: <*> <*>,True,816,816,0.0357,APPOUT,MASABNORM
+alert,bert-base,5,423,monitor caught java.lang.IllegalStateException: while executing <*> Operation caught java.net.SocketException: Broken pipe and is stopping,False,190,190,0.0083,normal,MONPOW
+alert,bert-base,6,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0041,KERNSERV,KERNPOW
+alert,bert-base,7,436,Hardware monitor caught java.net.SocketException: Broken pipe and is stopping,False,77,77,0.0034,normal,KERNMC
+alert,bert-base,8,328,idoproxy communication failure: socket closed,False,41,41,0.0018,KERNSOCK,APPREAD
+alert,bert-base,9,221,ciod: Error creating node map from file <*> <*> <*> <*> <*>,True,8,8,0.0004,normal,APPCHILD
+alert,bert-base,10,317,No power module U58 found found on link card,False,6,6,0.0003,MONPOW,normal
+alert,bert-base+cw,1,438,MACHINE CHECK <*> <*> <*> <*> iar <HEX> lr <HEX>),False,14482,14482,0.6318,normal,KERNMC
+alert,bert-base+cw,2,313,"Error receiving packet on tree network, <*> <*> <NUM> <*> <*> <*> <NUM> <*> <*> <*> <NUM>) PSR0=<HEX> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",False,5121,5121,0.2234,KERNREC,normal
+alert,bert-base+cw,3,439,"ciod: Error reading message prefix on CioStream socket to <IP>, Connection timed out",False,1991,1991,0.0869,APPTO,APPSEV
+alert,bert-base+cw,4,77,ciod: LOGIN <*> failed: <*> <*>,True,816,816,0.0356,APPOUT,normal
+alert,bert-base+cw,5,423,monitor caught java.lang.IllegalStateException: while executing <*> Operation caught java.net.SocketException: Broken pipe and is stopping,False,190,190,0.0083,normal,MONNULL
+alert,bert-base+cw,6,416,Power Good signal deactivated: <*> A service action may be required.,False,94,94,0.0041,KERNSERV,KERNPOW
+alert,bert-base+cw,7,436,Hardware monitor caught java.net.SocketException: Broken pipe and is stopping,False,77,77,0.0034,normal,MONPOW
+alert,bert-base+cw,8,329,Machine Check Status Register: <HEX>,False,56,56,0.0024,normal,KERNMC
+alert,bert-base+cw,9,328,idoproxy communication failure: socket closed,False,41,41,0.0018,KERNSOCK,normal
+alert,bert-base+cw,10,20,machine check status register: <HEX>,True,21,21,0.0009,normal,KERNMC

@@ -20,7 +20,7 @@ BASE = "results/results.csv"
 TASKS_BGL = ["component", "severity", "alert"]
 TEXTCNN = ["textcnn-rand", "textcnn-w2v-frozen", "textcnn-w2v", "textcnn-ft-frozen", "textcnn-ft"]
 LOSSES = ["ce", "cw", "cwsqrt", "focal1", "focal2"]
-BERT_LOSSES = ["ce", "cw", "focal2"]  # scripts/run_xinwei_transformers.sh (CPU budget)
+BERT_LOSSES = LOSSES  # scripts/run_xinwei_transformers.sh (BGL C only)
 NICE = {"textcnn-rand": "TextCNN, random init", "textcnn-w2v-frozen": "TextCNN, Word2Vec frozen",
         "textcnn-w2v": "TextCNN, Word2Vec fine-tuned", "textcnn-ft-frozen": "TextCNN, FastText frozen",
         "textcnn-ft": "TextCNN, FastText fine-tuned", "word-svm": "Word SVM (baseline)",
@@ -174,7 +174,7 @@ def main(argv=None):
     tex.append(to_tex(t4, "Class-imbalance losses on BGL (line-level macro-F1, \\%, M7). Class weights are inverse "
                           "class frequencies of the type-level training mass (as the linear ``+cw'' baselines); sqrt: "
                           "their square root; focal: \\citet{lin2017focal}. C: train seed 0; T: mean $\\pm$ sd over five "
-                          "seeds. BERT-base: C only, two epochs on CPU.", "tab:dense-loss", star=True))
+                          "seeds. BERT-base: C only.", "tab:dense-loss", star=True))
     known = grid(r, "bgl", ["alert"], lrows, {"C": ("^C$", False)}, subset="known_class")
     md += ["BGL C alert type, known classes only (novel classes cannot be helped by any loss):", "", to_md(known), ""]
     pcr = per_class_recall()

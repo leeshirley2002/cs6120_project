@@ -28,20 +28,20 @@ from .evaluate import read_predictions
 from .io import TASKS, TEST, TRAIN, load_events, load_split, load_table, processed_dir
 
 MODELS = [("word-svm", "ce"), ("char-svm", "ce"), ("textcnn-w2v", "ce"), ("textcnn-ft", "ce"),
-          ("textcnn-ft", "cw"), ("textcnn-ft", "focal2")]
+          ("textcnn-ft", "cw"), ("textcnn-ft", "focal2"), ("bert-base", "ce"), ("bert-base", "cw")]
 SHIFT = {"component": ["MONITOR"], "severity": ["FAILURE"]}
 
 
 def pred_path(preds_dir: Path, corpus, task, split, model, loss, view="m7") -> Path:
     d = preds_dir / corpus / task / split
-    if model.startswith("textcnn") or model.endswith("softmax"):
+    if model.startswith("textcnn") or model.endswith(("softmax", "-base")):  # files carry loss + seed
         return d / f"{model}_{view}_{loss}_s0.csv.gz"
     return d / f"{model}_{view}.csv.gz"
 
 
 def ensure_baseline(preds_dir, corpus, task, split, model, view="m7"):
     p = pred_path(preds_dir, corpus, task, split, model, "ce", view)
-    if not p.exists() and not model.startswith("textcnn"):
+    if not p.exists() and not model.startswith("textcnn") and not model.endswith(("softmax", "-base")):
         from .baselines import run_one
         from .data import load_task
         feats, clf = model.split("-")

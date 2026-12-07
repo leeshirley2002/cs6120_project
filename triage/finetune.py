@@ -51,7 +51,8 @@ def predict_probs(model, loader, device) -> np.ndarray:
 
 def run_one(td: TaskData, encoder: str, loss: str, seed: int = 0, results: str = RESULTS,
             per_class: str | None = PER_CLASS, preds_dir: Path = Path("preds"), epochs: int | None = None,
-            lr: float = 2e-5, batch_size: int = 32, max_len: int | None = None, log=print) -> dict:
+            lr: float = 2e-5, batch_size: int = 32, max_len: int | None = None, patience: int | None = None,
+            cost: bool = True, log=print) -> dict:
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
@@ -59,8 +60,7 @@ def run_one(td: TaskData, encoder: str, loss: str, seed: int = 0, results: str =
     torch.manual_seed(seed)
     np.random.seed(seed)
     dev = _device()
-    if dev.type == "cpu":
-        torch.set_num_threads(4)
+    torch.set_num_threads(4)  # also on GPU: stay polite on a shared machine
     long_text = td.corpus in ("tickets", "hdfs_sessions")
     max_len = max_len or (128 if long_text else 64)
     epochs = epochs or (2 if long_text else 3)
@@ -77,7 +77,7 @@ def run_one(td: TaskData, encoder: str, loss: str, seed: int = 0, results: str =
     steps = epochs * len(tr_dl)
     sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
     classes = np.asarray(td.classes)
-    best, best_state, best_ep = -1.0, None, 0
+    best, best_state, best_ep, bad = -1.0, None, 0, 0
     for ep in range(1, epochs + 1):
         model.train()
         for b in tr_dl:
@@ -89,9 +89,14 @@ def run_one(td: TaskData, encoder: str, loss: str, seed: int = 0, results: str =
             opt.step()
             sched.step()
         f1 = val_macro_f1(td, classes[predict_probs(model, va_dl, dev).argmax(1)]) if len(td.val) else 0.0
+        log(f"  epoch {ep}: val macro-F1={f1:.4f}", flush=True)
         if f1 > best + 1e-6:
-            best, best_ep = f1, ep
+            best, best_ep, bad = f1, ep, 0
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+        else:
+            bad += 1
+            if patience and bad >= patience:
+                break
     model.load_state_dict(best_state)
     probs = predict_probs(model, te_dl, dev)
     mname = f"{encoder}-base" if encoder in ENCODERS else encoder.split("/")[-1]
@@ -101,7 +106,7 @@ def run_one(td: TaskData, encoder: str, loss: str, seed: int = 0, results: str =
 
     # cost: 2,000 test lines sampled by frequency, batch 64, best of 3 (one thread on CPU)
     lat = mem = None
-    if len(td.test):
+    if cost and len(td.test):
         texts = td.test.sample(n=2000, weights="n_lines", replace=True, random_state=0)["text"].tolist()
         if dev.type == "cpu":
             torch.set_num_threads(1)
@@ -120,7 +125,7 @@ def run_one(td: TaskData, encoder: str, loss: str, seed: int = 0, results: str =
         mem = sum(p.numel() * p.element_size() for p in model.parameters()) / 2 ** 20 + max(rss.mb, 0.0)
     tmp_pc = Path(per_class).with_suffix(".tmp.csv") if per_class else None
     res = evaluate(td.corpus, td.task, td.split, read_predictions(out), view=td.view, model=mname, loss=loss,
-                   notes=f"loss-study train_seed={seed} epochs={epochs} best_epoch={best_ep} val_f1={best:.4f} "
+                   notes=f"loss-study train_seed={seed} epochs={epochs} ran={ep} best_epoch={best_ep} val_f1={best:.4f} "
                          f"lr={lr:g} max_len={max_len} device={dev.type}",
                    latency_ms=lat, peak_mem_mb=mem, results_path=results, per_class_path=tmp_pc, verbose=False)
     if tmp_pc:
@@ -151,6 +156,8 @@ def main(argv=None):
     ap.add_argument("--per-class", default=PER_CLASS)
     ap.add_argument("--preds-dir", type=Path, default=Path("preds"))
     ap.add_argument("--skip-done", action="store_true")
+    ap.add_argument("--patience", type=int, default=None, help="early stopping on validation macro-F1")
+    ap.add_argument("--no-cost", action="store_true", help="skip the latency / memory measurement")
     a = ap.parse_args(argv)
     tasks = a.tasks or list(TASKS[a.corpus])
     names = list_splits(a.corpus)
@@ -168,7 +175,8 @@ def main(argv=None):
                             if (a.corpus, task, split, view, f"{enc}-base", loss, seed) in done:
                                 continue
                             td = td or load_task(a.corpus, task, view, split)
-                            run_one(td, enc, loss, seed, a.results, a.per_class, a.preds_dir, epochs=a.epochs)
+                            run_one(td, enc, loss, seed, a.results, a.per_class, a.preds_dir, epochs=a.epochs,
+                                    patience=a.patience, cost=not a.no_cost)
 
 
 if __name__ == "__main__":

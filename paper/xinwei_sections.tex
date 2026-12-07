@@ -31,8 +31,9 @@ $\gamma \in \{1, 2\}$. Every loss is a weighted mean over training messages, so 
 type-level weighting. LIBLINEAR's logistic regression and SVM cannot use focal loss, so for the sparse
 family we train a multinomial logistic regression on the same TF-IDF features in PyTorch (softmax
 regression, L2 penalty chosen on validation from $\{0, 10^{-5}, 10^{-4}\}$). For the pre-trained family we
-fine-tune BERT-base with CE, class weights and focal loss ($\gamma=2$) on the chronological split (AdamW, learning rate $2\cdot10^{-5}$,
-two epochs on CPU, best validation epoch kept). A closed-set model cannot predict a class that is absent from training, so we read the loss
+fine-tune BERT-base with each loss on the chronological split (AdamW, learning rate $2\cdot10^{-5}$,
+batch 32, linear schedule with 10\% warm-up, early stopping on validation macro-F1 with patience 4,
+at most 15 epochs, or 40 for the 30-class alert task, which was still improving at 15; one V100 GPU). A closed-set model cannot predict a class that is absent from training, so we read the loss
 comparison on all test lines, on lines of known classes, and through the recall of the rare and shifted
 classes.
 
@@ -104,16 +105,19 @@ under every loss. On tickets the losses move priority by at most one point. On q
 help the TextCNN ($+8.5$) and softmax regression ($+0.9$), and focal loss hurts softmax regression
 ($-2.1$ and $-2.8$).
 
-\paragraph{BERT-base.} On a CPU we could afford only two epochs of BERT-base fine-tuning per run, about
-210 optimizer updates on the 3.4k training messages of C. This is not enough. The validation score was
-still rising in the second epoch in seven of the nine runs, and the models mostly predict the frequent
-classes. With cross-entropy they reach 35.5, 35.9 and 6.2 macro-F1 on component, severity and alert
-(TextCNN: 90.7, 81.9 and 52.3) and 9.6 on the known alert classes, and their recall on MONITOR and
-FAILURE is zero. The losses still act as they do for the other families. Class weights lift the recall
-of SEVERE from 1.8\% to 98.6\% and give the best severity score (38.7), and focal loss gives the best
-component score (41.4); no loss helps on alert. Under this budget the runs show the direction of the loss
-effects, not the potential of pre-trained encoders. Inference is also costly: about 190\,ms per line on
-one CPU thread and 550\,MB, roughly 470 times the TextCNN's latency.
+\paragraph{BERT-base.} Fine-tuned to convergence (early stopping after 7--25 epochs), BERT-base is on
+par with the TextCNN rather than ahead of it. With class weights it reaches 90.5 on component. With
+square-root or full class weights it reaches 86.9 and 86.8 on severity, the best severity scores of any
+model. With focal loss ($\gamma=2$) it reaches 53.0 on alert. The best TextCNN scores are 91.2, 85.7 and
+59.4. With cross-entropy, however, BERT falls far behind on component (68.3). The gap comes from a single
+template. With CE, BERT labels the 135,092 test lines of the unseen \textit{microseconds spent in the rbs
+signal handler} template as DISCOVERY instead of KERNEL. This template causes 98\% of its errors and a
+19.5\% line error rate, and with class weights or focal loss it is classified correctly. All four
+alternatives to CE help BERT on component ($+9.8$ to $+22.2$) and severity ($+4.3$ to $+8.2$). None
+moves alert by more than 1.1 points, and CE stays best on the known alert classes (86.6 vs.\
+81.0--82.7). Class weights raise BERT's recall on MONITOR from 0.1\% to 16.0\% and on FAILURE from 4.8\%
+to 16.4\%, the level of the other models and no higher. BERT is also by far the most expensive model at
+inference: about 190\,ms per line on one CPU thread and 550\,MB, roughly 470 times the TextCNN's latency.
 
 %% ---------------------------------------------------------------- Error analysis (numbers: results/error_analysis.md)
 \subsection{Error analysis: unseen templates}
@@ -122,7 +126,7 @@ The BGL test period of the chronological split has 706,977 lines in 457 Drain te
 templates, 270, which cover 60.9\% of the test lines, never occur in training, and 68.5\% of the test
 lines carry an M7 message unseen in training. We analyse the errors of the word and character SVMs and of
 four TextCNNs: Word2Vec, FastText, and FastText with class weights or with focal loss ($\gamma=2$), all
-fine-tuned.
+fine-tuned. We also analyse BERT-base with CE and with class weights.
 
 \paragraph{Errors sit in a few unseen templates.} For every model except the class-weighted TextCNN on
 alert, at least 89.5\% of the misclassified lines belong to templates absent from training, and the three
@@ -131,14 +135,17 @@ widely).
 
 \paragraph{The MONITOR and FAILURE shift.} Two link-card templates, \textit{Temperature Over Limit on
 link card} and \textit{Link PGOOD error latched on link card} (1,321 test lines), cause 57--94\% of the
-component errors of every model except the class-weighted TextCNN. These lines are labelled MONITOR
+component errors of every model except two: the class-weighted TextCNN, and BERT with CE, whose component
+errors come almost entirely from one high-volume template (\S\ref{sec:res-losses}). These lines are labelled MONITOR
 (component) and FAILURE (severity). MONITOR has two training lines but 1,676 test lines in 21 messages,
 all in unseen templates. FAILURE has 30 training lines (8 messages) and 1,679 test lines, 1,660 of them in
 unseen templates. The models map these lines to the dominant class of similar hardware messages:
-MONITOR to KERNEL (58--96\% of its lines) and FAILURE to FATAL (79--80\%; ERROR for the character SVM).
-Recall stays at 16--17\% for most models and falls to 0.1\% (MONITOR) and 5.8\% (FAILURE) for Word2Vec.
-The imbalance losses mostly move the errors: class weights send MONITOR lines to DISCOVERY, and class
-weights and focal loss send FAILURE lines to INFO, while recall rises by at most four points. In the test period a nearly
+MONITOR to KERNEL (58--96\% of its lines; DISCOVERY for BERT) and FAILURE to FATAL (79--80\%; ERROR
+for the character SVM and BERT). Recall stays at 16--17\% for most models. It falls to 0.1\% (MONITOR)
+and 5.8\% (FAILURE) for Word2Vec, and to 0.1\% and 4.8\% for BERT with CE. The imbalance losses mostly
+move the errors: class weights send MONITOR lines to DISCOVERY, and class weights and focal loss send
+FAILURE lines to INFO. Recall never exceeds 20.4\%: class weights add four points for the TextCNN, and
+they lift BERT from near zero only to the 16\% of the other models. In the test period a nearly
 silent hardware component starts producing new message types, and no amount of reweighting supplies the
 missing evidence.
 
@@ -156,9 +163,9 @@ weights, three templates account for about 98\% of the alert errors:
 \textit{Error receiving packet on tree network} (KERNREC, 5,121 lines), \textit{ciod: Error reading
 message prefix on CioStream socket} (APPTO, 1,991 lines) and \textit{ciod: LOGIN failed} (APPOUT, 816
 lines). None of these alert types has a training line. The test period contains ten such types (8,030
-lines), and the closed-set models label 75--100\% of their lines as normal. The character SVM misses them
-too, but its largest error is a false alarm: 14,482 normal \textit{MACHINE CHECK} lines predicted as
-KERNMC. This explains the gap between the all-class and known-class alert scores (59.5 vs.\ 92.7 for the
+lines), and the closed-set models label 64--100\% of their lines as normal. The character SVM and BERT
+miss them too, but their largest error is a false alarm: the 14,482 normal \textit{MACHINE CHECK} lines
+are predicted as KERNMC. This explains the gap between the all-class and known-class alert scores (59.5 vs.\ 92.7 for the
 word SVM) and why no loss closes it. The dominant alert error is a silently dropped new alert, which calls
 for novelty detection rather than a different classifier or loss. Class weights instead produce false
 alarms. The class-weighted TextCNN raises the alert error rate from 1.1\% to 25.6\% over 206 templates,
